@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        /* Warm coral/orange palette for Evently */
+        --background: 0.99 0.005 40;
+        --foreground: 0.25 0.02 30;
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.02 30;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.02 30;
+        /* Vibrant coral primary */
+        --primary: 0.65 0.22 25;
+        --primary-foreground: 0.99 0.005 40;
+        /* Warm peach secondary */
+        --secondary: 0.95 0.04 45;
+        --secondary-foreground: 0.35 0.03 30;
+        --muted: 0.96 0.01 50;
+        --muted-foreground: 0.55 0.015 35;
+        /* Warm amber accent */
+        --accent: 0.88 0.12 60;
+        --accent-foreground: 0.30 0.03 35;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.99 0.005 40;
+        --border: 0.92 0.01 45;
+        --input: 0.92 0.01 45;
+        --ring: 0.65 0.22 25;
+        --chart-1: 0.65 0.22 25;
+        --chart-2: 0.70 0.18 340;
+        --chart-3: 0.75 0.15 280;
+        --chart-4: 0.60 0.20 60;
+        --chart-5: 0.68 0.16 180;
+    }
+
+    .dark {
+        --background: 0.18 0.02 30;
+        --foreground: 0.97 0.01 45;
+        --card: 0.22 0.02 30;
+        --card-foreground: 0.97 0.01 45;
+        --popover: 0.20 0.02 30;
+        --popover-foreground: 0.97 0.01 45;
+        /* Bright coral for dark mode */
+        --primary: 0.72 0.24 25;
+        --primary-foreground: 0.18 0.02 30;
+        --secondary: 0.28 0.03 35;
+        --secondary-foreground: 0.97 0.01 45;
+        --muted: 0.30 0.02 35;
+        --muted-foreground: 0.70 0.015 40;
+        --accent: 0.75 0.18 50;
+        --accent-foreground: 0.97 0.01 45;
+        --destructive: 0.65 0.25 27;
+        --destructive-foreground: 0.97 0.01 45;
+        --border: 0.35 0.02 35;
+        --input: 0.35 0.02 35;
+        --ring: 0.72 0.24 25;
+        --chart-1: 0.72 0.24 25;
+        --chart-2: 0.75 0.20 340;
+        --chart-3: 0.78 0.18 280;
+        --chart-4: 0.65 0.22 60;
+        --chart-5: 0.70 0.18 180;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}

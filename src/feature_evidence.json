@@ -1,0 +1,117 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-single-page-marketing-website-for-evently-using-the-exact-section-content-provided-by-the-user-including-top-navigation-evently-about-program-contact-download-play-store-cta-hero-headline-subheadline-a-new-way-to-experience-events-an-events-program-listing-section-containing-all-provided-event-cards-category-price-title-description-organizer-included-items-venue-and-amenities-feature-sections-discover-connect-create-manage-with-their-bullet-points-a-mobile-app-download-cta-section-everything-important-in-one-place-install-on-play-store-a-partner-program-section-vendor-service-provider-venue-pitch-ctas-join-as-a-partner-and-learn-how-it-works-and-a-footer-containing-the-provided-link-groups-evently-about-us-contact-demo-partner-program-terms-of-service-privacy-policy",
+      "featureTitle": "Build a single-page marketing website for “Evently” using the exact section content provided by the user, including: top navigation (Evently, About, Program, Contact, Download + Play Store CTA), hero headline/subheadline (“A new way to experience events …”), an events/program listing section containing all provided event cards (category, price, title, description, organizer, included items, venue, and amenities), feature sections (Discover / Connect / Create / Manage with their bullet points), a mobile app download CTA section (“Everything important in one place … Install on Play Store”), a Partner Program section (vendor/service provider/venue pitch + CTAs “Join as a Partner” and “Learn how it works”), and a footer containing the provided link groups (Evently/About Us/Contact/Demo/Partner Program/Terms of Service/Privacy Policy).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/marketing/DownloadSection.tsx",
+        "frontend/src/components/marketing/EventCard.tsx",
+        "frontend/src/components/marketing/FeaturesSection.tsx",
+        "frontend/src/components/marketing/Footer.tsx",
+        "frontend/src/components/marketing/HeroSection.tsx",
+        "frontend/src/components/marketing/Navbar.tsx",
+        "frontend/src/components/marketing/PartnerProgramSection.tsx",
+        "frontend/src/components/marketing/ProgramSection.tsx",
+        "frontend/src/content/eventlyContent.ts",
+        "frontend/src/data/events.ts",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-coherent-distinctive-visual-theme-for-the-evently-site-color-palette-typography-scale-spacing-system-button-styles-card-style-and-section-backgrounds-and-apply-it-consistently-across-all-sections-avoid-a-blue-purple-primary-palette",
+      "featureTitle": "Create a coherent, distinctive visual theme for the Evently site (color palette, typography scale, spacing system, button styles, card style, and section backgrounds) and apply it consistently across all sections; avoid a blue/purple primary palette.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/marketing/Section.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-polished-program-browsing-experience-for-the-provided-events-include-category-filter-tabs-chips-derived-from-the-provided-categories-like-music-workshop-community-seminar-sports-photography-and-a-search-input-that-filters-by-event-title-and-organizer-name-all-operating-purely-on-the-provided-static-dataset",
+      "featureTitle": "Implement a polished “Program” browsing experience for the provided events: include category filter tabs/chips (derived from the provided categories like Music, Workshop, Community, Seminar, Sports, Photography) and a search input that filters by event title and organizer name, all operating purely on the provided static dataset.",
+      "files": [
+        "frontend/src/components/marketing/EmptyState.tsx",
+        "frontend/src/components/marketing/ProgramSection.tsx",
+        "frontend/src/data/events.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-lightweight-contact-section-containing-a-simple-contact-form-ui-name-email-message-with-client-side-validation-and-a-non-submitting-placeholder-behavior-e-g-shows-a-thanks-message-sending-is-not-enabled-in-this-demo-toast-alert-to-avoid-requiring-email-sms-integrations",
+      "featureTitle": "Add a lightweight “Contact” section containing a simple contact form UI (Name, Email, Message) with client-side validation and a non-submitting placeholder behavior (e.g., shows a ‘Thanks—message sending is not enabled in this demo’ toast/alert) to avoid requiring email/SMS integrations.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/marketing/ContactSection.tsx",
+        "frontend/src/hooks/useContactForm.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-static-asset-integration-for-newly-generated-images-place-generated-images-under-frontend-public-assets-generated-and-use-them-in-the-ui-logo-in-navbar-footer-hero-illustration-and-a-play-store-badge-style-graphic-near-install-on-play-store",
+      "featureTitle": "Add static asset integration for newly generated images: place generated images under frontend/public/assets/generated and use them in the UI (logo in navbar/footer, hero illustration, and a Play Store badge-style graphic near “Install on Play Store”).",
+      "files": [
+        "frontend/src/components/marketing/DownloadSection.tsx",
+        "frontend/src/components/marketing/Footer.tsx",
+        "frontend/src/components/marketing/HeroSection.tsx",
+        "frontend/src/components/marketing/Navbar.tsx",
+        "frontend/src/components/marketing/ProgramSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

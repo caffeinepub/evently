@@ -1,0 +1,21 @@
+{
+  "frontend/src/index.css": "Global styles with warm coral/orange OKLCH color palette, custom design tokens for light and dark modes, and smooth scroll behavior.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended theme including custom fonts, colors mapped to OKLCH tokens, container settings, shadows, and animations.",
+  "frontend/src/App.tsx": "Main application component rendering the single-page Evently marketing site with all sections and toast notifications.",
+  "frontend/src/data/events.ts": "Static event dataset containing all 7 events with categories, prices, descriptions, organizers, included items, venues, and amenities.",
+  "frontend/src/content/eventlyContent.ts": "Centralized content module holding all user-provided copy for navigation, hero, features, download, partner program, and footer sections with proper straight apostrophes for TypeScript parsing.",
+  "frontend/src/components/marketing/Section.tsx": "Reusable section wrapper component providing consistent spacing, max-width containers, and background variants.",
+  "frontend/src/components/marketing/Navbar.tsx": "Fixed navigation header with logo, section links, mobile menu, and scroll-based styling changes.",
+  "frontend/src/components/marketing/HeroSection.tsx": "Hero section with headline, subheadline, CTAs, and hero illustration image with gradient background effect.",
+  "frontend/src/components/marketing/EventCard.tsx": "Event card component displaying category badge, price, title, description, organizer, included items, venue, and amenities with clear hierarchy using Tailwind CSS v3 classes.",
+  "frontend/src/components/marketing/EmptyState.tsx": "Empty state component shown when no events match the current filters or search query.",
+  "frontend/src/components/marketing/ProgramSection.tsx": "Program section with category tabs, search input, and filtered event cards grid with empty state handling.",
+  "frontend/src/components/marketing/FeaturesSection.tsx": "Features section showcasing Discover, Connect, Create, and Manage capabilities with alternating card layouts and icons.",
+  "frontend/src/components/marketing/DownloadSection.tsx": "Mobile app download section with copy, CTA button, and Play Store badge image.",
+  "frontend/src/components/marketing/PartnerProgramSection.tsx": "Partner program section with vendor/venue pitch and dual CTAs for joining or learning more.",
+  "frontend/src/components/marketing/ContactSection.tsx": "Contact form section with name, email, and message fields, validation, and demo-only submission handling.",
+  "frontend/src/components/marketing/Footer.tsx": "Footer with logo, link groups, Play Store badge, copyright, and caffeine.ai attribution with UTM tracking.",
+  "frontend/src/hooks/useContactForm.ts": "Custom hook managing contact form state, validation (required fields and email format), and demo-only submission with toast notification.",
+  "frontend/src/lib/utils.ts": "Utility function for merging Tailwind CSS classes using clsx and tailwind-merge.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file for future React Query hooks; currently empty as backend has no functionality."
+}

@@ -1,0 +1,117 @@
+{
+  "kind": "build_request",
+  "title": "Evently marketing website with event listings and partner program sections",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Build a single-page marketing website for “Evently” using the exact section content provided by the user, including: top navigation (Evently, About, Program, Contact, Download + Play Store CTA), hero headline/subheadline (“A new way to experience events …”), an events/program listing section containing all provided event cards (category, price, title, description, organizer, included items, venue, and amenities), feature sections (Discover / Connect / Create / Manage with their bullet points), a mobile app download CTA section (“Everything important in one place … Install on Play Store”), a Partner Program section (vendor/service provider/venue pitch + CTAs “Join as a Partner” and “Learn how it works”), and a footer containing the provided link groups (Evently/About Us/Contact/Demo/Partner Program/Terms of Service/Privacy Policy).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "build a website with this sections make it beautiful"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All user-provided sections and copy appear on the site in English exactly as provided (including event titles, prices like “₱299”, and CTA labels).",
+        "Top navigation provides in-page scrolling to the corresponding sections (About/Program/Contact/Download/Partner Program).",
+        "Program/events section renders all provided events as visually consistent cards with clear hierarchy (category, price, title, description, organizer, venue, amenities).",
+        "The site is fully responsive (mobile/tablet/desktop) with no horizontal overflow."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a coherent, distinctive visual theme for the Evently site (color palette, typography scale, spacing system, button styles, card style, and section backgrounds) and apply it consistently across all sections; avoid a blue/purple primary palette.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "make it beautiful"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A single consistent design system is applied across navigation, cards, CTAs, and footer (typography, spacing, and component styling match).",
+        "Primary colors are not blue/purple; CTAs have clear hover/focus states and meet basic contrast expectations.",
+        "Section layout looks intentional (consistent max-width, padding, and vertical rhythm)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a polished “Program” browsing experience for the provided events: include category filter tabs/chips (derived from the provided categories like Music, Workshop, Community, Seminar, Sports, Photography) and a search input that filters by event title and organizer name, all operating purely on the provided static dataset.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Program"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Category filters show all distinct categories from the provided events and correctly filter the event cards.",
+        "Search filters events by title and organizer (case-insensitive) and works together with category filtering.",
+        "When no events match filters, an empty state message is shown."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a lightweight “Contact” section containing a simple contact form UI (Name, Email, Message) with client-side validation and a non-submitting placeholder behavior (e.g., shows a ‘Thanks—message sending is not enabled in this demo’ toast/alert) to avoid requiring email/SMS integrations.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Contact"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Contact form has required-field validation and basic email format validation.",
+        "Submitting the form does not call any external service; it shows a clear local confirmation message and resets (or preserves) fields predictably.",
+        "Form is accessible via labels, keyboard navigation, and visible focus states."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add static asset integration for newly generated images: place generated images under frontend/public/assets/generated and use them in the UI (logo in navbar/footer, hero illustration, and a Play Store badge-style graphic near “Install on Play Store”).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Install on Play Store\nEvently"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly from the frontend (no backend image routing).",
+        "Navbar/footer display the Evently logo image; hero section includes the hero illustration; download sections include a Play Store badge-style image.",
+        "Images are responsive (no distortion) and include appropriate alt text."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui or any other immutable paths listed in SYSTEM_CONTEXT; compose those components instead.",
+    "Do not add third-party authentication providers; if authentication is needed later, use Internet Identity only.",
+    "Do not add external databases or external email/SMS services; keep the contact form as a demo-only UI interaction."
+  ],
+  "nonGoals": [
+    "Building a full event creation/management backend (ticketing, real payments, RSVPs, user accounts).",
+    "Implementing real Play Store deep links or verifying app availability on Google Play.",
+    "Real-time features (chat, live attendance updates) or any WebSocket-based functionality."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Evently wordmark logo in a modern minimal style (evently-logo.dim_512x192.png)",
+      "Hero illustration showing an abstract ‘events & people’ scene with warm, modern shapes (evently-hero-illustration.dim_1400x900.png)",
+      "Play Store badge-style graphic, dark-on-light and light-on-dark variants as a single combined asset (play-store-badge.dim_600x200.png)",
+      "Set of 6 simple line icons for categories (Music, Workshop, Community, Seminar, Sports, Photography) in a consistent style (event-categories-icons.dim_768x128.png)"
+    ],
+    "edits": []
+  }
+}

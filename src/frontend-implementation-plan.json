@@ -1,0 +1,218 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Evently single-page marketing site (static program browsing + partner + contact)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement the full single-page Evently marketing layout with all required sections, in-page navigation, event/program cards, partner program, and footer link groups using the user-provided copy.",
+      "acceptanceCriteria": [
+        "All user-provided sections and copy appear on the site in English exactly as provided (including event titles, prices like “₱299”, and CTA labels).",
+        "Top navigation provides in-page scrolling to the corresponding sections (About/Program/Contact/Download/Partner Program).",
+        "Program/events section renders all provided events as visually consistent cards with clear hierarchy (category, price, title, description, organizer, venue, amenities).",
+        "The site is fully responsive (mobile/tablet/desktop) with no horizontal overflow."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page layout for Evently with section anchors (About/Program/Contact/Download/Partner Program), top navigation with smooth in-page scrolling, and all required sections (hero, program listing, features, download CTA, partner program, footer) rendering copy exactly as provided."
+        },
+        {
+          "path": "frontend/src/content/eventlyContent.ts",
+          "operation": "create",
+          "description": "Add a static, typed content module holding the user-provided copy for all sections (nav labels, hero headline/subheadline, features bullets, partner program text/CTAs, footer link groups) to ensure the UI renders text exactly as provided."
+        },
+        {
+          "path": "frontend/src/data/events.ts",
+          "operation": "create",
+          "description": "Add the provided static events dataset (including category, price, title, description, organizer, included items, venue, and amenities) used by the Program/events section; keep it static and frontend-only."
+        },
+        {
+          "path": "frontend/src/components/marketing/Navbar.tsx",
+          "operation": "create",
+          "description": "Create the top navigation component with Evently branding, section links, and the “Download” + “Play Store” CTA; use shadcn-ui components (e.g., Button) for consistent styling—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create the hero section using the provided headline/subheadline, primary CTA(s), and hero illustration asset; use shadcn-ui components (e.g., Button) for CTAs—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/FeaturesSection.tsx",
+          "operation": "create",
+          "description": "Create the Discover / Connect / Create / Manage feature blocks with their provided bullet points and consistent section layout; use shadcn-ui components (e.g., Card) for feature grouping—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/DownloadSection.tsx",
+          "operation": "create",
+          "description": "Create the mobile app download CTA section with the provided copy and a Play Store CTA area that will display the Play Store badge asset; use shadcn-ui components (e.g., Button) for the CTA—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/PartnerProgramSection.tsx",
+          "operation": "create",
+          "description": "Create the Partner Program section with the vendor/service provider/venue pitch and the two CTAs (“Join as a Partner” and “Learn how it works”); use shadcn-ui components (e.g., Button, Card) for CTA styling and layout—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/Footer.tsx",
+          "operation": "create",
+          "description": "Create the footer rendering the provided link groups (Evently/About Us/Contact/Demo/Partner Program/Terms of Service/Privacy Policy) and displaying the logo; use shadcn-ui components only as needed (e.g., separators)—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/ProgramSection.tsx",
+          "operation": "create",
+          "description": "Create the Program/events section wrapper that renders the event cards grid (delegating filtering/search to REQ-3) and ensures a consistent card hierarchy across all events; use shadcn-ui components (e.g., Card, Badge) for visual consistency—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/EventCard.tsx",
+          "operation": "create",
+          "description": "Create a visually consistent event card that displays category, price, title, description, organizer, included items, venue, and amenities with clear hierarchy; use shadcn-ui Card/Badge/Button primitives as appropriate—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the app renders the new App component and imports global styles so the single-page marketing site is the primary UI."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Define and apply a distinctive, cohesive non-blue/purple visual theme (palette, typography, spacing, buttons/cards, section backgrounds) across the Evently site with accessible hover/focus states.",
+      "acceptanceCriteria": [
+        "A single consistent design system is applied across navigation, cards, CTAs, and footer (typography, spacing, and component styling match).",
+        "Primary colors are not blue/purple; CTAs have clear hover/focus states and meet basic contrast expectations.",
+        "Section layout looks intentional (consistent max-width, padding, and vertical rhythm)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and theme tokens (CSS variables) for a warm, distinctive palette (avoid blue/purple primaries), typography scale, spacing rhythm, and consistent focus rings; include base styles to prevent horizontal overflow and ensure responsive behavior."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions as needed to support the Evently design system (e.g., container sizing, radii/shadows) while keeping the primary palette non-blue/purple and consistent with the CSS variable tokens."
+        },
+        {
+          "path": "frontend/src/components/marketing/Section.tsx",
+          "operation": "create",
+          "description": "Create a reusable section wrapper component to standardize max-width, vertical padding, section backgrounds, and anchor offsets for in-page navigation; use it across all sections to enforce consistent rhythm."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply the new theme and layout primitives consistently across all sections (navigation, cards, CTAs, footer) and ensure responsive spacing/typography scales are used throughout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add category filter chips and a search input to browse the static Program/events dataset by category, title, and organizer (case-insensitive), including an empty-state message.",
+      "acceptanceCriteria": [
+        "Category filters show all distinct categories from the provided events and correctly filter the event cards.",
+        "Search filters events by title and organizer (case-insensitive) and works together with category filtering.",
+        "When no events match filters, an empty state message is shown."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/ProgramSection.tsx",
+          "operation": "modify",
+          "description": "Implement category filter chips/tabs derived from the static events dataset and a search input filtering by title and organizer (case-insensitive), combining filters and rendering an empty state when no matches; use shadcn-ui components (e.g., Tabs or ToggleGroup, Input) to provide accessible UI controls—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/data/events.ts",
+          "operation": "modify",
+          "description": "Ensure event categories are consistently represented so distinct categories can be derived reliably for filter controls (keeping the dataset static and frontend-only)."
+        },
+        {
+          "path": "frontend/src/components/marketing/EmptyState.tsx",
+          "operation": "create",
+          "description": "Create a small empty-state UI component used by the Program section when filters match no events; use shadcn-ui components (e.g., Card/Alert) for consistent styling—verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add a Contact section with an accessible contact form UI (Name, Email, Message), client-side validation, and a demo-only submission confirmation without sending anything externally.",
+      "acceptanceCriteria": [
+        "Contact form has required-field validation and basic email format validation.",
+        "Submitting the form does not call any external service; it shows a clear local confirmation message and resets (or preserves) fields predictably.",
+        "Form is accessible via labels, keyboard navigation, and visible focus states."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/ContactSection.tsx",
+          "operation": "create",
+          "description": "Create the Contact section containing the Name/Email/Message form with client-side validation, accessible labels, keyboard navigation, and visible focus states; on submit, show a local demo-only confirmation (toast/alert) and do not call any external services; use shadcn-ui components (e.g., Input, Textarea, Button, Alert/Toast if available) for consistent styling—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Contact section into the single-page layout with the correct in-page anchor id so the top navigation scrolls to it."
+        },
+        {
+          "path": "frontend/src/hooks/useContactForm.ts",
+          "operation": "create",
+          "description": "Add a small hook to manage form state, validation (required fields + basic email format), submit handling (demo-only confirmation), and predictable reset behavior; keep all logic frontend-only."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Integrate newly generated static images from frontend/public/assets/generated into the UI for logo, hero illustration, Play Store badge, and category icons, with responsive sizing and alt text.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly from the frontend (no backend image routing).",
+        "Navbar/footer display the Evently logo image; hero section includes the hero illustration; download sections include a Play Store badge-style image.",
+        "Images are responsive (no distortion) and include appropriate alt text."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/evently-logo.dim_512x192.png",
+          "operation": "create",
+          "description": "Add the generated image asset at the exact path frontend/public/assets/generated/evently-logo.dim_512x192.png for use as the Evently logo in navbar and footer."
+        },
+        {
+          "path": "frontend/public/assets/generated/evently-hero-illustration.dim_1400x900.png",
+          "operation": "create",
+          "description": "Add the generated image asset at the exact path frontend/public/assets/generated/evently-hero-illustration.dim_1400x900.png for use in the hero section."
+        },
+        {
+          "path": "frontend/public/assets/generated/play-store-badge.dim_600x200.png",
+          "operation": "create",
+          "description": "Add the generated image asset at the exact path frontend/public/assets/generated/play-store-badge.dim_600x200.png for use near “Install on Play Store” in the download section."
+        },
+        {
+          "path": "frontend/public/assets/generated/event-categories-icons.dim_768x128.png",
+          "operation": "create",
+          "description": "Add the generated image asset at the exact path frontend/public/assets/generated/event-categories-icons.dim_768x128.png for use as the category icons set (Music, Workshop, Community, Seminar, Sports, Photography) in the Program section UI."
+        },
+        {
+          "path": "frontend/src/components/marketing/Navbar.tsx",
+          "operation": "modify",
+          "description": "Render the Evently logo image from frontend/public/assets/generated/evently-logo.dim_512x192.png with appropriate alt text and responsive sizing; use shadcn-ui components for surrounding UI where needed—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/Footer.tsx",
+          "operation": "modify",
+          "description": "Render the Evently logo image from frontend/public/assets/generated/evently-logo.dim_512x192.png with appropriate alt text and responsive sizing; use shadcn-ui components for surrounding UI where needed—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Render the hero illustration from frontend/public/assets/generated/evently-hero-illustration.dim_1400x900.png with appropriate alt text and responsive behavior (no distortion); use shadcn-ui components for CTAs—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/DownloadSection.tsx",
+          "operation": "modify",
+          "description": "Render the Play Store badge image from frontend/public/assets/generated/play-store-badge.dim_600x200.png near the “Install on Play Store” CTA with appropriate alt text and responsive sizing; use shadcn-ui Button for the CTA—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/ProgramSection.tsx",
+          "operation": "modify",
+          "description": "Use the category icons asset frontend/public/assets/generated/event-categories-icons.dim_768x128.png to visually reinforce category filter chips/tabs (without breaking accessibility); ensure icons scale responsively and have appropriate alt/aria handling; use shadcn-ui components for controls—verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

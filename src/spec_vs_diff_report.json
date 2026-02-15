@@ -1,0 +1,94 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T07:24:18.259Z",
+  "summary": "Most core marketing-page structure is implemented (navbar, hero, program with search+category filters, features, download CTA with Play Store badge, partner program section, contact form with demo-only toast, footer). However, some BuildRequest requirements around exact copy and navigation/section completeness are not fully evidenced in the diff, and several unrequested ICP/auth/back-end related files and a third-party promotional footer link were added.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Top navigation includes in-page scrolling links for About, Program, Contact, Download, and Partner Program.",
+      "reason": "Navbar navigation data does not include a Partner Program link/anchor; only About/Program/Contact/Download are present, so in-page scrolling to Partner Program from the top nav is not implemented as requested.",
+      "evidence": [
+        "frontend/src/content/eventlyContent.ts",
+        "frontend/src/components/marketing/Navbar.tsx"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "All user-provided sections and copy appear on the site in English exactly as provided (including event section headings/CTAs/section text).",
+      "reason": "Multiple section headings and paragraphs are custom (e.g., Program heading/description, Contact section headline and descriptive text). The diff does not show the “exact section content provided by the user” being used verbatim beyond some items like the hero headline and certain CTAs.",
+      "evidence": [
+        "frontend/src/components/marketing/ProgramSection.tsx",
+        "frontend/src/components/marketing/ContactSection.tsx",
+        "frontend/src/content/eventlyContent.ts"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Generated images exist under frontend/public/assets/generated (logo, hero illustration, Play Store badge, and category icons asset) and are referenced from the frontend.",
+      "reason": "The UI references logo/hero/badge paths under /assets/generated, but the diff summary does not show the actual generated image files being added under frontend/public/assets/generated (some added files are omitted due to limits). Also, the required category icons asset is not referenced anywhere in the shown UI.",
+      "evidence": [
+        "frontend/src/components/marketing/Navbar.tsx",
+        "frontend/src/components/marketing/HeroSection.tsx",
+        "frontend/src/components/marketing/DownloadSection.tsx",
+        "frontend/src/components/marketing/Footer.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added an (empty) backend canister actor.",
+      "reason": "BuildRequest is for a frontend marketing site and explicitly calls out no full backend; an empty backend actor file was added without being requested.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Implemented/added Internet Identity and actor/react-query infrastructure (useInternetIdentity, useActor, reserved backend query hooks).",
+      "reason": "No authentication or backend interaction was requested for this marketing site; these hooks and dependencies appear unrelated to the stated requirements (though II is mentioned only as a future constraint).",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Footer includes an outbound promotional link to caffeine.ai with tracking parameters.",
+      "reason": "The footer requirement specifies provided link groups (Evently/About Us/Contact/Demo/Partner Program/Terms/Privacy). An additional promotional attribution link is not requested.",
+      "evidence": [
+        "frontend/src/components/marketing/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/marketing/ContactSection.tsx",
+    "frontend/src/components/marketing/DownloadSection.tsx",
+    "frontend/src/components/marketing/EmptyState.tsx",
+    "frontend/src/components/marketing/EventCard.tsx",
+    "frontend/src/components/marketing/FeaturesSection.tsx",
+    "frontend/src/components/marketing/Footer.tsx",
+    "frontend/src/components/marketing/HeroSection.tsx",
+    "frontend/src/components/marketing/Navbar.tsx",
+    "frontend/src/components/marketing/PartnerProgramSection.tsx",
+    "frontend/src/components/marketing/ProgramSection.tsx",
+    "frontend/src/components/marketing/Section.tsx",
+    "frontend/src/content/eventlyContent.ts",
+    "frontend/src/data/events.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useContactForm.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
